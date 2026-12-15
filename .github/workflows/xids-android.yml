@@ -1,0 +1,94 @@
+name: XIDS Android Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xids-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-arm64:
+    name: Build XIDS Launcher (ARM64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_BUILD_JOBS: 3
+      RUSTFLAGS: -C prefer-dynamic
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Install Android SDK, build-tools and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "build-tools;35.0.0" "platforms;android-36" "ndk;28.2.13676358" > /dev/null
+
+      - name: Install pinned Rust toolchain and cargo-ndk
+        run: |
+          bash tools/ci/rustup_install.sh --profile minimal --component rust-src --target aarch64-linux-android
+          cargo install cargo-ndk --version 3.5.4 --locked
+
+      - name: Cache Rust dependencies and build outputs
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: xids-android-arm64
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Add swap space for the optimized build
+        run: |
+          sudo swapoff -a || true
+          where=/mnt
+          size=20G
+          avail=$(df --output=avail -BG "$where" 2>/dev/null | tail -1 | tr -dc 0-9)
+          if [ "${avail:-0}" -lt 30 ]; then
+            where="$RUNNER_TEMP"
+            size=10G
+          fi
+          sudo fallocate -l "$size" "$where/xids-build.swap"
+          sudo chmod 600 "$where/xids-build.swap"
+          sudo mkswap "$where/xids-build.swap" > /dev/null
+          sudo swapon "$where/xids-build.swap"
+          free -h
+
+      - name: Prepare split Rust libraries
+        run: python3 tools/android_native_sdk.py prepare
+
+      - name: Build optimized ARM64 APK
+        env:
+          XIDS_MSA_CLIENT_ID: ${{ secrets.XIDS_MSA_CLIENT_ID }}
+        run: |
+          python packaging/android/build_apk.py --abi arm64-v8a --profile fast
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: xids-launcher-arm64-v8a
+          path: target/android/xids-launcher-*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload native symbols for crash diagnosis
+        uses: actions/upload-artifact@v4
+        with:
+          name: xids-launcher-arm64-symbols
+          path: target/android/libhorizon_android-symbols.so
+          if-no-files-found: ignore
+          retention-days: 7
