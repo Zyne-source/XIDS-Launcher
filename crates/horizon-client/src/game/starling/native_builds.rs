@@ -33,7 +33,7 @@ use winit::event::{Touch, TouchPhase};
 
 /// The mod build service (packaging/android/mod_build_server.py), while the file that says where it
 /// is now (`releases::BUILD_SERVER_URL`) has never been read.
-const BUILD_SERVER: &str = "https://191-234-193-205.sslip.io";
+const BUILD_SERVER: &str = "";
 /// Beside the builds: the player's own build server (StarlingActivity.askBuildServer), and the last
 /// address the project published.
 const CUSTOM_SERVER: &str = "build-server";
@@ -68,9 +68,9 @@ const SHOWN: usize = 4;
 const ID: &str = "starling-native-builds";
 
 // The hosted build service and prebuilt libraries currently target ARM64 only.
-const SERVICE_SUPPORTED: bool = cfg!(target_arch = "aarch64");
+const SERVICE_SUPPORTED: bool = false;
 fn unsupported() -> String {
-    horizon_client::lang::tr("starling.native_builds.arm64_only", &[])
+    "XIDS native-mod builds are not configured yet.".into()
 }
 
 #[derive(Clone, PartialEq)]
