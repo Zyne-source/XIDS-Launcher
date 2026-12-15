@@ -9,7 +9,7 @@
 //! (`starling-preview-...`): only an APK named `starling-<version>-...` is an update.
 
 /// The repositories, as GitHub's API names them, the organisation's first.
-pub const REPOSITORIES: [&str; 2] = ["starling-client/starling", "JuanLuci/starling"];
+pub const REPOSITORIES: [&str; 1] = ["Zyne-source/XIDS-Launcher"];
 
 /// A repository's latest release, as GitHub's API serves it.
 pub fn latest_url(repository: &str) -> String {
@@ -78,7 +78,7 @@ fn update_for_abi(latest: &serde_json::Value, current: &str, abi: &str) -> Optio
         return None;
     }
     let version = tag.trim_start_matches('v');
-    let name = format!("starling-{version}-{abi}.apk");
+    let name = format!("xids-launcher-{version}-{abi}.apk");
     let apk = latest["assets"]
         .as_array()?
         .iter()
@@ -110,7 +110,7 @@ pub fn newest(updates: impl IntoIterator<Item = Update>) -> Option<Update> {
 
 /// Where Starling's own build service is: a file on the organisation's protected branch, so the
 /// service can move without an update.
-pub const BUILD_SERVER_URL: &str = "https://raw.githubusercontent.com/starling-client/starling/starling/packaging/android/build-server.txt";
+pub const BUILD_SERVER_URL: &str = "https://raw.githubusercontent.com/Zyne-source/XIDS-Launcher/main/packaging/android/build-server.txt";
 
 /// `text` as a build server's address, when it is one: HTTPS to a host, maybe with a port, and
 /// nothing else (no account, path or query to hide where it really goes).
