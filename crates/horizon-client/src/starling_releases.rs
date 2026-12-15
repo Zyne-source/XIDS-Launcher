@@ -320,22 +320,22 @@ mod tests {
     }
 
     #[test]
-    fn only_starlings_own_apk_is_an_update() {
-        // Horizon Android's last release, the organisation's latest today: not Starling's.
+    fn only_xids_own_apk_is_an_update() {
+        // An unrelated Horizon APK must not be treated as an XIDS update.
         let horizon =
             json!({"tag_name": "v0.7.8", "assets": [asset("Horizon-Android-0.7.8-arm64-v8a.apk")]});
         assert_eq!(update_for_abi(&horizon, "0.2.2", "arm64-v8a"), None);
         // A preview build is another app, signed with another key.
-        let preview = json!({"tag_name": "v0.8.0", "assets": [asset("starling-preview-0.8.0-arm64-v8a.apk")]});
+        let preview = json!({"tag_name": "v0.8.0", "assets": [asset("xids-launcher-preview-0.8.0-arm64-v8a.apk")]});
         assert_eq!(update_for_abi(&preview, "0.2.2", "arm64-v8a"), None);
         let release = json!({"tag_name": "v0.8.0", "assets": [
-            asset("starling-preview-0.8.0-arm64-v8a.apk"),
+            asset("xids-launcher-preview-0.8.0-arm64-v8a.apk"),
             asset("StarlingVisuals.zip"),
-            asset("starling-0.8.0-arm64-v8a.apk"),
+            asset("xids-launcher-0.8.0-arm64-v8a.apk"),
         ]});
         let update = update_for_abi(&release, "0.2.2", "arm64-v8a").unwrap();
         assert_eq!(update.version, "0.8.0");
-        assert_eq!(update.name, "starling-0.8.0-arm64-v8a.apk");
+        assert_eq!(update.name, "xids-launcher-0.8.0-arm64-v8a.apk");
         assert_eq!(update.sha256.as_deref(), Some("ab"));
         assert_eq!(
             update_for_abi(&release, "0.8.0", "arm64-v8a"),
@@ -348,7 +348,7 @@ mod tests {
     fn the_newest_repository_wins_and_a_tie_keeps_the_first() {
         let update = |version: &str, url: &str| Update {
             version: version.into(),
-            name: format!("starling-{version}-arm64-v8a.apk"),
+            name: format!("xids-launcher-{version}-arm64-v8a.apk"),
             url: url.into(),
             size: 1,
             sha256: None,
