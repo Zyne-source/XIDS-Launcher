@@ -406,18 +406,18 @@ pub const LIGHT: Palette = Palette {
 };
 
 pub const DARK: Palette = Palette {
-    page: 0x0d0e13,
-    plate_soft: 0x181a22,
-    plate: 0x20222c,
-    surface: 0x16181f,
-    rule: 0x24262f,
-    ink: 0xecedf3,
-    ink_soft: 0xc5c7d1,
-    muted: 0x8b8f9c,
-    accent: 0x9a86ff,
-    on_accent: 0x0d0e13,
-    danger: 0xf07a68,
-    success: 0x45c27a,
+    page: 0x080713,
+    plate_soft: 0x171329,
+    plate: 0x211a38,
+    surface: 0x100d1d,
+    rule: 0x30264a,
+    ink: 0xf5f1ff,
+    ink_soft: 0xd1c6ec,
+    muted: 0xa99bbf,
+    accent: 0xb18aff,
+    on_accent: 0x130b25,
+    danger: 0xff8b9a,
+    success: 0x6ee7b7,
     dark: true,
 };
 
