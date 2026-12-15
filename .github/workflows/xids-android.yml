@@ -46,6 +46,15 @@ jobs:
           bash tools/ci/rustup_install.sh --profile minimal --component rust-src --target aarch64-linux-android
           cargo install cargo-ndk --version 3.5.4 --locked
 
+      - name: Expose Rust runtime libraries to cargo-ndk
+        shell: bash
+        run: |
+          sysroot="$(rustc --print sysroot)"
+          host="$(rustc -vV | sed -n 's/^host: //p')"
+          echo "LD_LIBRARY_PATH=$sysroot/lib:$sysroot/lib/rustlib/$host/lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          echo "Rust sysroot: $sysroot"
+          find "$sysroot/lib" "$sysroot/lib/rustlib/$host/lib" -maxdepth 1 -name 'libstd-*.so' -print 2>/dev/null || true
+
       - name: Cache Rust dependencies and build outputs
         uses: Swatinem/rust-cache@v2
         with:
