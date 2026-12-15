@@ -1,9 +1,9 @@
 // game-module-cfg: target_os = "android"
-//! Android: the prompt, over the title screen, when GitHub has a newer Starling release than this
-//! one: the newest of the organisation's repository and Starling's own (starling_releases, which
+//! Android: the prompt, over the title screen, when GitHub has a newer XIDS Launcher release than this
+//! one: the newest of the organisation's repository and XIDS Launcher's own (starling_releases, which
 //! also keeps Horizon Android's releases and preview builds out). Update downloads its APK and
 //! hands it to Android's installer, which asks the player (and, the first time, to allow
-//! installing from Starling) and offers to open the game again once it is in; Tomorrow asks again
+//! installing from XIDS Launcher) and offers to open the game again once it is in; Tomorrow asks again
 //! in a day; No, at the next start. Only a release asks: a test build is signed with another key,
 //! and the release could not install over it (`STARLING_UPDATE_TEST=<version>` makes one ask as
 //! that version, to try the prompt).
@@ -72,7 +72,7 @@ fn now() -> u64 {
 /// A repository's latest release, as GitHub's API serves it.
 fn latest(url: &str, current: &str) -> Result<serde_json::Value, String> {
     let text = ureq::get(url)
-        .set("User-Agent", &format!("Starling/{current}"))
+        .set("User-Agent", &format!("XIDS Launcher/{current}"))
         .set("Accept", "application/vnd.github+json")
         .timeout(Duration::from_secs(15))
         .call()
@@ -82,7 +82,7 @@ fn latest(url: &str, current: &str) -> Result<serde_json::Value, String> {
     serde_json::from_str(&text).map_err(|e| e.to_string())
 }
 
-/// The newest Starling release on GitHub, when it is newer than `current` and has its APK: every
+/// The newest XIDS Launcher release on GitHub, when it is newer than `current` and has its APK: every
 /// repository asked, an error only when none answered.
 fn check(current: &str) -> Result<Option<Release>, String> {
     let mut found = Vec::new();
@@ -196,7 +196,7 @@ impl Game<'_> {
                     Ok(release) => {
                         if let Some(r) = &release {
                             log::info!(
-                                "Horizon: Starling {} is out (this is {current})",
+                                "Horizon: XIDS Launcher {} is out (this is {current})",
                                 r.version
                             );
                         }
@@ -205,7 +205,7 @@ impl Game<'_> {
                             .unwrap_or_else(PoisonError::into_inner)
                             .release = release;
                     }
-                    Err(e) => log::info!("Horizon: could not look for a newer Starling: {e}"),
+                    Err(e) => log::info!("Horizon: could not look for a newer XIDS Launcher: {e}"),
                 });
             return;
         }
@@ -227,7 +227,7 @@ impl Game<'_> {
         }
     }
 
-    /// Over the title only, and not over the offer of the Starling folder.
+    /// Over the title only, and not over the offer of the XIDS Launcher folder.
     fn update_offer_shown(&self) -> Option<Stage> {
         if self.title.is_none() || self.files_offer_shown().is_some() {
             return None;
@@ -264,23 +264,23 @@ impl Game<'_> {
         let version = &release.version;
         let (title, body, buttons): (String, String, &[&str]) = match &stage {
             Stage::Ask => (
-                format!("Starling {version} is out"),
+                format!("XIDS Launcher {version} is out"),
                 format!(
-                    "Update now? Starling downloads it ({} MB) and Android installs it over this \
+                    "Update now? XIDS Launcher downloads it ({} MB) and Android installs it over this \
                      one: your worlds and settings stay.",
                     mb(release.size)
                 ),
                 &["Update", "Tomorrow", "No"],
             ),
             Stage::Downloading => (
-                format!("Downloading Starling {version}"),
+                format!("Downloading XIDS Launcher {version}"),
                 format!("{} of {} MB", mb(done), mb(total)),
                 &["Cancel"],
             ),
             Stage::Installing => (
-                format!("Install Starling {version}"),
+                format!("Install XIDS Launcher {version}"),
                 "Android asks to install the update (the first time, to allow installs from \
-                 Starling). Once it is in, open Starling again."
+                 XIDS Launcher). Once it is in, open XIDS Launcher again."
                     .into(),
                 &["Install", "Later"],
             ),
