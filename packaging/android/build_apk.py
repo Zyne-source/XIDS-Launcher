@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build Starling's Android APK (Horizon on Android): horizon-android as a
-NativeActivity library.
+"""Build XIDS Launcher's Android APK: horizon-android as a NativeActivity library.
 
-The APK holds the game library, the launcher icon, Starling Visuals and what prepares the game
+The APK holds the game library, the XIDS launcher icon, bundled visuals and what prepares the game
 files on the phone (the Java launchers in native/ and original exporter classes/sources), and, on
 arm64-v8a, the libadrenotools Vulkan hook libraries for custom GPU drivers. Nothing of
 Minecraft: the resources
@@ -377,13 +376,7 @@ def link_resources(aapt2, android_jar, out, assets, variant, abi=ABI):
     (out / "AndroidManifest.xml").write_text(manifest, encoding="utf-8")
     res = out / "res"
     shutil.rmtree(res, ignore_errors=True)
-    for folder, size in ICONS.items():
-        target = res / folder
-        target.mkdir(parents=True)
-        shutil.copyfile(
-            ROOT / "packaging" / "icons" / "hicolor" / size / "apps" / "horizon.png",
-            target / "ic_launcher.png",
-        )
+    # XIDS uses its own vector icon; do not ship the upstream project's icon.
     # The window themes (res/: the starting window's icon and background).
     shutil.copytree(HERE / "res", res, dirs_exist_ok=True)
     shortcuts = res / "xml" / "shortcuts.xml"
