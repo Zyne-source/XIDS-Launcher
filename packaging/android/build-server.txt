@@ -1,1 +1,1 @@
-off
+https://builds.xids.example
