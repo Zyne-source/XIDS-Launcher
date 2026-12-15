@@ -31,21 +31,25 @@ fn account_lock() -> std::sync::MutexGuard<'static, ()> {
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
-/// Starling's Azure app (a public client: its ID is no secret).
-pub const CLIENT_ID: &str = "f2719b6f-5617-4631-b2d7-a21defa191fc";
+/// XIDS Microsoft application ID, embedded by CI when XIDS_MSA_CLIENT_ID is configured.
+pub const CLIENT_ID: &str = match option_env!("XIDS_MSA_CLIENT_ID") {
+    Some(id) => id,
+    None => "",
+};
 /// The only scopes the app was approved for.
 const SCOPE: &str = "XboxLive.signin offline_access";
 const SIGN_IN_AGAIN: &str = "Your Microsoft sign-in expired. Sign in again.";
 /// The Minecraft token is renewed when it has less than this left.
 const RENEW_BEFORE: u64 = 3600;
 
-/// The Azure app: `STARLING_MSA_CLIENT_ID` overrides Starling's own (a test app); empty means
-/// none.
+/// The XIDS Azure app. The build may embed its public client ID; an environment override
+/// is useful for local testing. No upstream application ID is used.
 pub fn client_id() -> Option<String> {
-    match std::env::var("STARLING_MSA_CLIENT_ID") {
-        Ok(id) => Some(id.trim().to_owned()).filter(|id| !id.is_empty()),
-        Err(_) => Some(CLIENT_ID.to_owned()),
-    }
+    std::env::var("XIDS_MSA_CLIENT_ID")
+        .ok()
+        .or_else(|| (!CLIENT_ID.is_empty()).then(|| CLIENT_ID.to_owned()))
+        .map(|id| id.trim().to_owned())
+        .filter(|id| !id.is_empty())
 }
 
 /// Where the requests go: the real services, or a mock in tests.
@@ -73,7 +77,7 @@ impl Endpoints {
 fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
         .timeout(Duration::from_secs(20))
-        .user_agent(&format!("starling/{}", env!("CARGO_PKG_VERSION")))
+        .user_agent(&format!("xids-launcher/{}", env!("CARGO_PKG_VERSION")))
         .build()
 }
 
