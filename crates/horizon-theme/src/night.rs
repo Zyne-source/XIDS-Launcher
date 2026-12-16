@@ -1,6 +1,6 @@
 //! The launcher's night look ("Night" in `docs/design-system.md`): a deep-space sky with
 //! amethyst and cyan aurora bands, translucent plates, violet actions and cyan focus accents,
- // and Bricolage Grotesque (SIL OFL 1.1, `fonts/OFL-BricolageGrotesque.txt`).
+//! and Bricolage Grotesque (SIL OFL 1.1, `fonts/OFL-BricolageGrotesque.txt`).
 //! Light players get the same look at dawn ([`DAWN`]). The game's menus don't use it.
 use crate::{step, Blocks, Step, Web};
 
