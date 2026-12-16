@@ -1,17 +1,17 @@
 //! The launcher's glass look ("Glass" in `docs/design-system.md`), from Anthony S.'s mockup
 //! (horizon-site `app/launcher/launcher.css` and `components/launcher/launcher-ui.tsx`): frosted
-//! plates over the pixel sunset, white text at a few opacities, one accent. Geist sets the text,
+//! plates over the cosmic aurora, white text at a few opacities, one accent. Geist sets the text,
 //! Bricolage Grotesque the headings (SemiBold, at the optical size a browser picks for each).
 //!
 //! The mockup derives its colours with CSS `color-mix`: [`Glass::new`] does the same sums, so a
 //! player's own accent comes out as it does on the website.
 
-/// The mockup's defaults: accent, how much white the plates take, and their blur in px.
-pub const ACCENT: u32 = 0x6b4bff;
-pub const TINT: f32 = 0.06;
-pub const BLUR: f32 = 24.;
-/// Behind the scene before it is drawn.
-pub const PAGE: u32 = 0x0a0919;
+/// XIDS defaults: amethyst action colour, restrained glass tint and mobile-friendly blur.
+pub const ACCENT: u32 = 0x8b5cf6;
+pub const TINT: f32 = 0.07;
+pub const BLUR: f32 = 14.;
+/// Deep-space canvas behind the scene.
+pub const PAGE: u32 = 0x05040d;
 /// The dark text on a light accent, and on the white buttons.
 pub const ON_LIGHT: u32 = 0x100a1f;
 /// A running game or server, and a ready instance.
