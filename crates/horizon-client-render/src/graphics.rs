@@ -1086,7 +1086,11 @@ impl Default for Graphics {
             blue_map: crate::bluemap::Settings::default(),
             cave_culling: true,
             // Auto enables GPU culling only when offered and measurements show a CPU bottleneck.
-            gpu_culling: if cfg!(target_os = "android") { GpuCullingMode::Auto } else { GpuCullingMode::Off },
+            gpu_culling: if cfg!(target_os = "android") {
+                GpuCullingMode::Auto
+            } else {
+                GpuCullingMode::Off
+            },
             entity_culling: EntityCullingMode::Off,
             entity_culling_precheck: 64,
             particle_culling: ParticleCullingMode::Off,
@@ -1114,7 +1118,11 @@ impl Default for Graphics {
             parallel_tick: ParallelTickMode::Off,
             overlay: Overlay::Off,
             // XIDS Android adaptive profile: start at 75% and rise only while GPU frame times allow.
-            resolution_scale: if cfg!(target_os = "android") { 75 } else { 100 },
+            resolution_scale: if cfg!(target_os = "android") {
+                75
+            } else {
+                100
+            },
             dynamic_resolution: cfg!(target_os = "android"),
             target_fps: 60,
             fxaa: false,
@@ -1963,8 +1971,13 @@ mod tests {
         assert!(Graphics::default().hdr_smooth_gradients);
         assert!(!Graphics::parse("hdr:true\nhdrSmoothGradients:false\n").hdr_smooth_gradients);
         assert!(Graphics::parse("translucentBatching:false\n").translucent_batching);
-        // GPU Culling is opt-in: only the file or its switch turns it on.
-        assert_eq!(Graphics::default().gpu_culling, GpuCullingMode::Off);
+        // XIDS Android starts in measured Auto mode; other platforms remain opt-in.
+        let default_culling = if cfg!(target_os = "android") {
+            GpuCullingMode::Auto
+        } else {
+            GpuCullingMode::Off
+        };
+        assert_eq!(Graphics::default().gpu_culling, default_culling);
         assert_eq!(
             Graphics::parse("gpuCulling:true\n").gpu_culling,
             GpuCullingMode::On
@@ -1981,7 +1994,7 @@ mod tests {
         );
         assert_eq!(
             Graphics::parse("gpuCulling:maybe\n").gpu_culling,
-            GpuCullingMode::Off
+            default_culling
         );
         for mode in GpuCullingMode::ALL {
             let g = Graphics {
