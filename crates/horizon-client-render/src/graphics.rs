@@ -1085,7 +1085,8 @@ impl Default for Graphics {
             far_detail: FarDetail::Full,
             blue_map: crate::bluemap::Settings::default(),
             cave_culling: true,
-            gpu_culling: GpuCullingMode::Off,
+            // Auto enables GPU culling only when offered and measurements show a CPU bottleneck.
+            gpu_culling: if cfg!(target_os = "android") { GpuCullingMode::Auto } else { GpuCullingMode::Off },
             entity_culling: EntityCullingMode::Off,
             entity_culling_precheck: 64,
             particle_culling: ParticleCullingMode::Off,
@@ -1112,8 +1113,9 @@ impl Default for Graphics {
             workers: 0,
             parallel_tick: ParallelTickMode::Off,
             overlay: Overlay::Off,
-            resolution_scale: 100,
-            dynamic_resolution: false,
+            // XIDS Android adaptive profile: start at 75% and rise only while GPU frame times allow.
+            resolution_scale: if cfg!(target_os = "android") { 75 } else { 100 },
+            dynamic_resolution: cfg!(target_os = "android"),
             target_fps: 60,
             fxaa: false,
             taa: false,
