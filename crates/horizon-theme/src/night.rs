@@ -1,6 +1,6 @@
-//! The launcher's night look ("Night" in `docs/design-system.md`): a pixel night sky that turns to
-//! a sunset at the bottom, plates over it only where text needs them, one violet for the main
-//! action, focus and progress, and Bricolage Grotesque (SIL OFL 1.1, `fonts/OFL-BricolageGrotesque.txt`).
+//! The launcher's night look ("Night" in `docs/design-system.md`): a deep-space sky with
+//! amethyst and cyan aurora bands, translucent plates, violet actions and cyan focus accents,
+ // and Bricolage Grotesque (SIL OFL 1.1, `fonts/OFL-BricolageGrotesque.txt`).
 //! Light players get the same look at dawn ([`DAWN`]). The game's menus don't use it.
 use crate::{step, Blocks, Step, Web};
 
@@ -90,34 +90,34 @@ pub struct Night {
 }
 
 pub const NIGHT: Night = Night {
-    sky: [0x07061a, 0x140f38, 0x2a1656, 0x5b2a78, 0xb0477d, 0xf08a5d],
-    page: 0x0e0b26,
-    side: 0x0a0820,
-    card: 0x15112e,
+    sky: [0x03030b, 0x08051a, 0x12092c, 0x21104a, 0x30206a, 0x123e63],
+    page: 0x070511,
+    side: 0x05040d,
+    card: 0x100b20,
     card_alpha: 0.84,
-    card_hi: 0x231c4a,
+    card_hi: 0x1b1235,
     card_hi_alpha: 0.90,
-    stroke: 0xb9acff,
+    stroke: 0x9c8bff,
     stroke_alpha: 0.12,
     rule_alpha: 0.10,
     ink: 0xf4f2ff,
-    ink_soft: 0xcfc9ea,
-    muted: 0xa59fc6,
-    accent: 0x7656fa,
-    accent_hi: 0xa08cff,
+    ink_soft: 0xd8d0f2,
+    muted: 0xa69abf,
+    accent: 0x8b5cf6,
+    accent_hi: 0x61e7ff,
     on_accent: 0xffffff,
-    success: 0x5fd39a,
+    success: 0x55e6c1,
     warn: 0xf5b45a,
     danger: 0xff8a78,
     dark: true,
     art: SkyArt {
-        sun: [0xffe28c, 0xffbf66, 0xff944f],
-        far: 0x3a1f5e,
-        near: 0x150f2e,
-        cloud: [0x3b2869, 0x6e3a7e, 0xc96a86],
-        lit: [0x5a3f8a, 0x9c5a92, 0xf7a98a],
-        shade: 0x2a1a4c,
-        star: 0xf4f2ff,
+        sun: [0x9be7ff, 0x6dceff, 0x8b5cf6],
+        far: 0x17204a,
+        near: 0x090817,
+        cloud: [0x252052, 0x423078, 0x285b86],
+        lit: [0x5b4aa5, 0x7c6bd6, 0x72dfff],
+        shade: 0x0b0a20,
+        star: 0xb6f1ff,
     },
 };
 
